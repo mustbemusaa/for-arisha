@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You Arisha ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; font-family: 'Poppins', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(-45deg, #e0f7fa, #fce4ec, #b2ebf2, #f8bbd0);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            touch-action: none;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            position: relative; width: 320px; height: 420px;
+            perspective: 1500px;
+        }
+
+        .card {
+            position: absolute; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 30px; box-sizing: border-box;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            cursor: pointer;
+            /* Ekebare 2.5 second slow transition */
+            transition: transform 2.5s cubic-bezier(0.1, 0.1, 0.2, 1), opacity 2s ease;
+            text-align: center; border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            user-select: none;
+        }
+
+        .card:nth-child(1) { z-index: 4; transform: rotate(-2deg); }
+        .card:nth-child(2) { z-index: 3; transform: rotate(2deg); }
+        .card:nth-child(3) { z-index: 2; transform: rotate(-1deg); }
+        .card:nth-child(4) { z-index: 1; transform: rotate(0deg); }
+
+        h2 { font-family: 'Dancing Script', cursive; color: #ec407a; font-size: 2.2rem; margin-bottom: 15px; }
+        p { color: #444; font-size: 1.1rem; line-height: 1.6; font-weight: 300; }
+
+        /* ULTRA SLOW MOTION FALL */
+        .fall-down { 
+            /* Ektu beshi niche nambbe dhire dhire rotate hote hote */
+            transform: translateY(250%) rotate(60deg) scale(0.7) !important; 
+            opacity: 0; 
+            pointer-events: none; 
+        }
+
+        #hintText {
+            position: absolute; bottom: -60px; left: 0; width: 100%;
+            text-align: center; color: #ad1457; font-size: 0.9rem;
+            animation: bounce 2s infinite; font-weight: 500;
+            transition: opacity 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="cardContainer">
+        <div class="card">
+            <h2>Hey Arisha! 👋</h2>
+            <p>I have a few notes for you. Tap this card to read them one by one...</p>
+        </div>
+
+        <div class="card">
+            <h2>The Vibe 🦋</h2>
+            <p>Everything feels a little better when you're around. Glad we met!</p>
+        </div>
+
+        <div class="card">
+            <h2>Little Things 💌</h2>
+            <p>You're someone who makes the ordinary feel special. Keep being you!</p>
+        </div>
+
+        <div class="card">
+            <h2>Always... ✨</h2>
+            <p>I just wanted to make you smile today. That's it! <br><br> 🌸🌸🌸</p>
+        </div>
+
+        <div id="hintText">Tap on the cards! ✨</div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const hint = document.getElementById('hintText');
+        let slideCount = 0;
+
+        cards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+                if (index < cards.length - 1) {
+                    card.classList.add('fall-down');
+                    slideCount++;
+                    
+                    if (slideCount === cards.length - 1) {
+                        hint.style.opacity = '0'; 
+                    }
+                } else {
+                    card.style.transform = "scale(1.05)";
+                    setTimeout(() => { card.style.transform = "scale(1)"; }, 200);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
